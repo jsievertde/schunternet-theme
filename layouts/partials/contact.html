@@ -8,9 +8,13 @@
     <div class="row content">
         <div class="docs-section" id="forms">
             <p>{{ .Site.Params.contact}}</p>
-            {{ if .Site.Params.formspree_endpoint }}
+            {{ if .Site.Params.contact_form_action }}
+            {{/* Generic form that works with any backend service */}}
             <div class="docs-example docs-example-forms">
-                <form action="https://formspree.io/f/{{ .Site.Params.formspree_endpoint }}" method="POST">
+                <form action="{{ .Site.Params.contact_form_action }}" method="{{ .Site.Params.contact_form_method | default "POST" }}"{{ with .Site.Params.contact_form_netlify }} data-netlify="true"{{ end }}>
+                    {{ with .Site.Params.contact_form_netlify }}
+                    <input type="hidden" name="form-name" value="contact">
+                    {{ end }}
                     <div class="row">
                         <div class="six columns">
                             <label for="email">Your email</label>
@@ -31,13 +35,28 @@
                     <input class="button-primary" type="submit" value="Submit">
                 </form>
             </div>
+            {{ else if .Site.Params.contact_email }}
+            {{/* Simple mailto fallback - no external dependencies */}}
+            <div class="docs-example docs-example-forms">
+                <p style="padding: 20px; background: var(--color-background-alt); border-left: 4px solid var(--color-primary);">
+                    <strong>Get in touch:</strong><br><br>
+                    <a href="mailto:{{ .Site.Params.contact_email }}" class="button button-primary">Send Email</a>
+                </p>
+            </div>
             {{ else }}
             <div class="docs-example docs-example-forms">
-                <p style="padding: 20px; background: #f4f4f4; border-left: 4px solid #0FA0CE;">
-                    <strong>Contact form not configured.</strong><br>
-                    To enable this contact form, add your Formspree endpoint to your config file:<br>
-                    <code>[params]<br>formspree_endpoint = "your-formspree-id"</code><br><br>
-                    Or use an alternative form service like Netlify Forms, Getform, or Basin.
+                <p style="padding: 20px; background: var(--color-background-alt); border-left: 4px solid var(--color-primary);">
+                    <strong>Contact form not configured.</strong><br><br>
+                    This is a static site theme. To enable contact forms, choose one of these options:<br><br>
+
+                    <strong>Option 1: Simple Email Link (no dependencies)</strong><br>
+                    <code>[params]<br>contact_email = "you@example.com"</code><br><br>
+
+                    <strong>Option 2: Netlify Forms (if hosted on Netlify)</strong><br>
+                    <code>[params]<br>contact_form_action = "/contact"<br>contact_form_netlify = true</code><br><br>
+
+                    <strong>Option 3: External Form Service</strong><br>
+                    <code>[params]<br>contact_form_action = "https://formspree.io/f/YOUR_ID"<br># OR<br>contact_form_action = "https://getform.io/f/YOUR_ID"<br># OR your own backend URL</code>
                 </p>
             </div>
             {{ end }}

@@ -7,7 +7,7 @@ licenselink = "https://github.com/aanupam23/hugo-sugoi/blob/master/LICENSE"
 description = "SchunterNet is a modern, accessible, and ultra-minimal theme for personal blogs. Features SVG icons, SEO optimization, accessibility improvements, and dark mode support."
 homepage = "https://github.com/jsievertde/schunternet-theme"
 tags = ["responsive", "minimal", "blog", "modern", "clean", "customizable", "accessible", "seo", "dark-mode"]
-features = ["responsive", "blog", "accessible", "seo-optimized", "dark-mode", "svg-icons", "no-javascript", "formspree-ready"]
+features = ["responsive", "blog", "accessible", "seo-optimized", "dark-mode", "svg-icons", "no-javascript", "flexible-contact"]
 min_version = "0.110.0"
 
 [author]

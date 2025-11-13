@@ -11,7 +11,7 @@ SchunterNet is a modern, accessible, and ultra-minimal theme for personal blogs.
 - **SEO Optimized** - Open Graph, Twitter Cards, JSON-LD structured data, and canonical URLs
 - **Lightweight** - Minimal CSS based on Skeleton framework
 - **Responsive** - Mobile-first design that works on all devices
-- **Contact Form Ready** - Formspree integration support (configurable)
+- **Flexible Contact Options** - Mailto links, Netlify Forms, or any form backend (fully configurable)
 
 ### Design Features
 - Clean landing page with latest 6 blog posts
@@ -47,8 +47,11 @@ theme = "schunternet"
   author = "Your Name"
   contact = "Get in touch with us!"
 
-  # Optional: Enable contact form with Formspree
-  formspree_endpoint = "your-formspree-id"
+  # Optional: Contact options (choose one)
+  contact_email = "you@example.com"  # Simple mailto link (no dependencies)
+  # OR
+  # contact_form_action = "https://formspree.io/f/YOUR_ID"  # Any form service
+  # contact_form_netlify = true  # If using Netlify Forms
 
   # Optional: Add Open Graph image
   image = "images/og-image.png"
@@ -74,7 +77,7 @@ theme = "schunternet"
   description = "A blog about awesome things"
   author = "Your Name"
   contact = "Have a question? Send us a message!"
-  formspree_endpoint = "your-formspree-id"
+  contact_email = "hello@example.com"  # Simple email link
 
 [menu]
   [[menu.nav]]
@@ -118,20 +121,48 @@ Your post content here...
 
 The theme automatically respects the user's system preference for dark mode using CSS media queries. No configuration needed!
 
-## 📧 Contact Form Setup
+## 📧 Contact Options
 
-To enable the contact form:
+The theme provides flexible contact options with **no required external dependencies**. Choose the approach that works best for you:
 
-1. Sign up at [Formspree](https://formspree.io/)
-2. Create a new form and get your form ID
-3. Add it to your `config.toml`:
+### Option 1: Simple Email Link (Recommended - No Dependencies)
+
+The simplest approach with zero external dependencies:
 
 ```toml
 [params]
-  formspree_endpoint = "your-form-id"
+  contact_email = "hello@example.com"
 ```
 
-Alternative services supported: Netlify Forms, Getform, Basin (requires template modification)
+This displays a "Send Email" button that opens the user's default email client.
+
+### Option 2: Netlify Forms (If hosted on Netlify)
+
+If you're hosting on Netlify, you can use their built-in form handling:
+
+```toml
+[params]
+  contact_form_action = "/contact"
+  contact_form_netlify = true
+```
+
+### Option 3: External Form Service
+
+Use any form backend service (Formspree, Getform, Basin, etc.) or your own API:
+
+```toml
+[params]
+  contact_form_action = "https://formspree.io/f/YOUR_ID"
+  # OR
+  # contact_form_action = "https://getform.io/f/YOUR_ID"
+  # OR
+  # contact_form_action = "https://your-api.com/contact"
+
+  # Optional: Override default POST method
+  # contact_form_method = "POST"
+```
+
+**No configuration?** The contact page will display helpful setup instructions.
 
 ## 🔧 Customization
 
