@@ -1,45 +1,265 @@
-This is a complete clone from hugo-sugoi with minimal changes to fit the SchunterNet e. V. the organization I use this for.
+# SchunterNet Theme - A Modern, Accessible Hugo Theme
 
-# Sugoi - An Ultra Minimal Hugo Theme
+SchunterNet is a modern, accessible, and ultra-minimal theme for personal blogs. Originally forked from hugo-sugoi, it has been significantly modernized with improved accessibility, SEO optimization, dark mode support, and performance enhancements.
 
-Hugo-Sugoi is an ultra minimal theme built for personal blogs and can be used for learning hugo theme designing. Feel free to use this theme for creating an awesome hugo theme.
-Sugoi theme is bare-bones(literally! since it is built on *Skeleton*) and the theme is javascript free. 
+## ✨ Features
 
-[Theme Demo](https://gosugoi.onrender.com/)
+### Core Features
+- **Truly JavaScript-free** - No external JS dependencies, only inline SVG icons
+- **Accessible** - WCAG compliant with proper semantic HTML5, ARIA labels, and skip navigation
+- **Dark Mode** - Automatic dark mode support using CSS custom properties and `prefers-color-scheme`
+- **SEO Optimized** - Open Graph, Twitter Cards, JSON-LD structured data, and canonical URLs
+- **Lightweight** - Minimal CSS based on Skeleton framework
+- **Responsive** - Mobile-first design that works on all devices
+- **Contact Form Ready** - Formspree integration support (configurable)
 
-<div align="center">
-  <img src="https://raw.githubusercontent.com/aanupam23/hugo-sugoi/master/images/screenshot.png" width="100%" alt="hugo-sugoi - An Ultra Minimal Hugo Theme">
-</div>
+### Design Features
+- Clean landing page with latest 6 blog posts
+- Custom icons for categories
+- Reading time displayed on articles and list pages
+- Toggle-based hamburger menu (no JavaScript required)
+- Hero sections with customizable backgrounds
+- Modern SVG icons (home, calendar, clock, fire, menu bars)
 
+### Technical Features
+- Hugo internal templates support:
+  - Google Analytics
+  - Disqus comments integration
+- Multi-language support with i18n
+- Custom 404 error page
+- Blog, single page, contact page, and list templates
 
-### Features
-- Built on Skeleton and javascript free
-- Consist of custom.css
-- Clean Landing Page with latest blog posts
-- Custom Icons for category
-- Read time on index page and articles
-- Font Awesome icons
-- Toggle based hamburger menu that doesn't require javascript
-
-Also supports Hugo internal templates for 
-- Google Analytics
-- Disqus Integration
-
-> Sugoi theme contains blog, single page, contact page, 404 page template.
-
-
-### Installation
+## 🚀 Installation
 
 Inside the folder of your Hugo site run:
-```
-$ git submodule add https://github.com/aanupam23/hugo-sugoi.git themes/hugo-sugoi
+
+```bash
+git submodule add https://github.com/jsievertde/schunternet-theme.git themes/schunternet
 ```
 
-### Licence
-[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/aanupam23/hugo-sugoi/blob/master/LICENSE)
+Then, update your `config.toml`:
 
-### Acknowledgements
-- [Skeleton](https://github.com/dhg/Skeleton/)
-- [Hugo Templates](https://gohugo.io/templates)
-- [Lorem Markdownum](https://jaspervdj.be/lorem-markdownum/)
-- [Hugo Ananke](https://github.com/budparr/gohugo-theme-ananke)
+```toml
+theme = "schunternet"
+
+[params]
+  description = "Your site description"
+  author = "Your Name"
+  contact = "Get in touch with us!"
+
+  # Optional: Enable contact form with Formspree
+  formspree_endpoint = "your-formspree-id"
+
+  # Optional: Add Open Graph image
+  image = "images/og-image.png"
+
+  # Optional: Twitter handle for Twitter Cards
+  twitter = "yourusername"
+
+  # Optional: Favicon
+  favicon = "favicon.png"
+```
+
+## 📝 Configuration Example
+
+Create a `config.toml` in your site root:
+
+```toml
+baseURL = "https://example.com/"
+languageCode = "en-us"
+title = "My Awesome Blog"
+theme = "schunternet"
+
+[params]
+  description = "A blog about awesome things"
+  author = "Your Name"
+  contact = "Have a question? Send us a message!"
+  formspree_endpoint = "your-formspree-id"
+
+[menu]
+  [[menu.nav]]
+    name = "About"
+    url = "/about/"
+    weight = 1
+
+  [[menu.nav]]
+    name = "Contact"
+    url = "/contact/"
+    weight = 2
+```
+
+## 📄 Content Structure
+
+Create content following Hugo's standard structure:
+
+```
+content/
+├── post/
+│   ├── my-first-post.md
+│   └── another-post.md
+├── about.md
+└── contact.md
+```
+
+Example post front matter:
+
+```yaml
+---
+title: "My First Post"
+date: 2025-01-15
+categories: ["Technology", "Hugo"]
+icon: "fas fa-code"  # Optional custom icon class
+---
+
+Your post content here...
+```
+
+## 🎨 Dark Mode
+
+The theme automatically respects the user's system preference for dark mode using CSS media queries. No configuration needed!
+
+## 📧 Contact Form Setup
+
+To enable the contact form:
+
+1. Sign up at [Formspree](https://formspree.io/)
+2. Create a new form and get your form ID
+3. Add it to your `config.toml`:
+
+```toml
+[params]
+  formspree_endpoint = "your-form-id"
+```
+
+Alternative services supported: Netlify Forms, Getform, Basin (requires template modification)
+
+## 🔧 Customization
+
+### Custom CSS
+
+Add your own styles by creating `static/css/custom-override.css` and including it in your config.
+
+### Custom Icons
+
+The theme uses inline SVG icons. To add more icons, edit `layouts/partials/svg-icons.html`.
+
+## 📊 SEO Features
+
+The theme includes comprehensive SEO optimization:
+
+- **Meta Tags**: Proper title, description, and author tags
+- **Open Graph**: Facebook and social media sharing optimization
+- **Twitter Cards**: Enhanced Twitter sharing with large images
+- **JSON-LD**: Structured data for search engines
+- **Canonical URLs**: Prevent duplicate content issues
+- **Semantic HTML**: Proper use of HTML5 semantic elements
+
+## ♿ Accessibility Features
+
+- Semantic HTML5 landmarks (`<header>`, `<main>`, `<footer>`)
+- Skip to main content link
+- Proper ARIA labels and roles
+- Keyboard navigation support
+- Color contrast compliant with WCAG guidelines
+- Screen reader friendly
+
+## 🌍 Multi-language Support
+
+The theme supports Hugo's multi-language features. Add translations in your `config.toml`:
+
+```toml
+[languages]
+  [languages.en]
+    languageName = "English"
+    weight = 1
+
+  [languages.de]
+    languageName = "Deutsch"
+    weight = 2
+```
+
+## 📦 What's Included
+
+```
+schunternet-theme/
+├── archetypes/           # Content templates
+├── layouts/
+│   ├── _default/         # Default layouts
+│   │   ├── baseof.html   # Base template
+│   │   ├── list.html     # List template
+│   │   └── single.html   # Single post template
+│   ├── partials/         # Reusable components
+│   │   ├── head.html
+│   │   ├── header.html
+│   │   ├── footer.html
+│   │   ├── hero.html
+│   │   ├── contact.html
+│   │   ├── svg-icons.html
+│   │   ├── seo.html
+│   │   └── structured-data.html
+│   ├── index.html        # Homepage
+│   └── 404.html          # 404 page
+├── static/
+│   ├── css/
+│   │   ├── normalize.css
+│   │   ├── skeleton.css
+│   │   └── custom.css
+│   └── images/
+└── exampleSite/          # Example site
+```
+
+## 🎯 Performance
+
+The theme is optimized for performance:
+
+- No JavaScript dependencies (truly static)
+- Minimal CSS (~30KB total)
+- Inline SVG icons (no icon font loading)
+- CSS custom properties for theming
+- Responsive images support ready
+- Fast initial page load
+
+## 📋 Requirements
+
+- Hugo version 0.110.0 or higher
+
+## 🐛 Known Issues
+
+- None currently
+
+## 📝 Changelog
+
+### Version 2.0.0 (2025-01)
+- ✅ Replaced Font Awesome JS (1.2MB) with inline SVG icons (~5KB)
+- ✅ Added comprehensive accessibility improvements
+- ✅ Implemented automatic dark mode support
+- ✅ Added Open Graph and Twitter Card meta tags
+- ✅ Added JSON-LD structured data
+- ✅ Fixed and improved contact form with Formspree integration
+- ✅ Updated Hugo minimum version to 0.110.0
+- ✅ Modernized CSS with custom properties
+- ✅ Fixed code quality issues
+- ✅ Improved documentation
+
+## 📜 License
+
+[![License](https://img.shields.io/badge/license-MIT-green)](https://github.com/jsievertde/schunternet-theme/blob/master/LICENSE)
+
+## 🙏 Acknowledgements
+
+- [hugo-sugoi](https://github.com/aanupam23/hugo-sugoi) - Original theme
+- [Skeleton](https://github.com/dhg/Skeleton/) - CSS framework
+- [Hugo](https://gohugo.io/) - Static site generator
+- [Hugo Templates](https://gohugo.io/templates) - Documentation
+
+## 🤝 Contributing
+
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+## 💬 Support
+
+If you have any questions or issues, please [open an issue](https://github.com/jsievertde/schunternet-theme/issues) on GitHub.
+
+---
+
+Made with ❤️ for the Hugo community

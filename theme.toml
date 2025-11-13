@@ -4,11 +4,11 @@
 name = "schunternet"
 license = "MIT"
 licenselink = "https://github.com/aanupam23/hugo-sugoi/blob/master/LICENSE"
-description = "Hugo-Sugoi is ultra minimal theme built for personal blogs and can be used for learning hugo theme designing. Use this theme for creating an awesome theme."
-homepage = "https://github.com/aanupam23/hugo-sugoi"
-tags = ["responsive", "Minimal", "blog", "modern", "clean","customizable"]
-features = ["responsive", "blog", "modern", "clean","customizable"]
-min_version = "0.41.0"
+description = "SchunterNet is a modern, accessible, and ultra-minimal theme for personal blogs. Features SVG icons, SEO optimization, accessibility improvements, and dark mode support."
+homepage = "https://github.com/jsievertde/schunternet-theme"
+tags = ["responsive", "minimal", "blog", "modern", "clean", "customizable", "accessible", "seo", "dark-mode"]
+features = ["responsive", "blog", "accessible", "seo-optimized", "dark-mode", "svg-icons", "no-javascript", "formspree-ready"]
+min_version = "0.110.0"
 
 [author]
   name = "aanupam23"

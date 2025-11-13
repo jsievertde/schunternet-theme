@@ -8,27 +8,39 @@
     <div class="row content">
         <div class="docs-section" id="forms">
             <p>{{ .Site.Params.contact}}</p>
+            {{ if .Site.Params.formspree_endpoint }}
             <div class="docs-example docs-example-forms">
-                <form>
+                <form action="https://formspree.io/f/{{ .Site.Params.formspree_endpoint }}" method="POST">
                     <div class="row">
                         <div class="six columns">
-                            <label for="exampleEmailInput">Your email</label>
-                            <input class="u-full-width" type="email" placeholder="test@email.com"
-                                id="exampleEmailInput">
+                            <label for="email">Your email</label>
+                            <input class="u-full-width" type="email" name="email" placeholder="test@email.com"
+                                id="email" required>
                         </div>
                         <div class="six columns">
-                            <label for="exampleRecipientInput">Reason for contacting</label>
-                            <select class="u-full-width" id="exampleRecipientInput">
-                                <option value="Option 1">Questions</option>
-                                <option value="Option 2">Admiration</option>
+                            <label for="subject">Reason for contacting</label>
+                            <select class="u-full-width" name="subject" id="subject" required>
+                                <option value="Questions">Questions</option>
+                                <option value="Admiration">Admiration</option>
+                                <option value="Other">Other</option>
                             </select>
                         </div>
                     </div>
-                    <label for="exampleMessage">Message</label>
-                    <textarea class="u-full-width" placeholder="Hola &hellip;" id="exampleMessage"></textarea>
+                    <label for="message">Message</label>
+                    <textarea class="u-full-width" name="message" placeholder="Your message here&hellip;" id="message" required></textarea>
                     <input class="button-primary" type="submit" value="Submit">
                 </form>
             </div>
+            {{ else }}
+            <div class="docs-example docs-example-forms">
+                <p style="padding: 20px; background: #f4f4f4; border-left: 4px solid #0FA0CE;">
+                    <strong>Contact form not configured.</strong><br>
+                    To enable this contact form, add your Formspree endpoint to your config file:<br>
+                    <code>[params]<br>formspree_endpoint = "your-formspree-id"</code><br><br>
+                    Or use an alternative form service like Netlify Forms, Getform, or Basin.
+                </p>
+            </div>
+            {{ end }}
         </div>
         <hr>
     </div>

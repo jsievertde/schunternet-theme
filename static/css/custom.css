@@ -1,11 +1,64 @@
+/* CSS Custom Properties for theming */
+:root {
+  --color-text: #111;
+  --color-text-light: #444;
+  --color-background: #ffffff;
+  --color-background-alt: #f4f4f4;
+  --color-nav: #222;
+  --color-nav-hover: #333;
+  --color-nav-text: #fff;
+  --color-primary: #0FA0CE;
+  --color-border: #ccc;
+  --color-hero-bg: #222;
+  --color-hero-text: #eeeeee;
+}
+
+/* Dark mode */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-text: #e0e0e0;
+    --color-text-light: #b0b0b0;
+    --color-background: #1a1a1a;
+    --color-background-alt: #2a2a2a;
+    --color-nav: #0d0d0d;
+    --color-nav-hover: #1a1a1a;
+    --color-nav-text: #e0e0e0;
+    --color-primary: #4db8e8;
+    --color-border: #444;
+    --color-hero-bg: #0d0d0d;
+    --color-hero-text: #e0e0e0;
+  }
+}
+
+body {
+  background-color: var(--color-background);
+  color: var(--color-text);
+}
+
 a {
-  color: #111;
+  color: var(--color-text);
   text-decoration: underline dotted;
   font-weight: 500;
 }
 
 a:hover {
-  color: #0FA0CE;
+  color: var(--color-primary);
+}
+
+/* Skip link for accessibility */
+.skip-link {
+  position: absolute;
+  top: -40px;
+  left: 0;
+  background: #000;
+  color: #fff;
+  padding: 8px;
+  text-decoration: none;
+  z-index: 100;
+}
+
+.skip-link:focus {
+  top: 0;
 }
 
 .toggle,
@@ -17,7 +70,7 @@ nav {
   margin: 0;
   padding: 0;
   display: block;
-  background: #222;
+  background: var(--color-nav);
 }
 
 nav::after {
@@ -46,11 +99,10 @@ nav ul li>a:only-child::after {
 nav ul li>a::after {
   content: " ";
   display: inline;
-  font-family: fontawesome;
 }
 
 nav a {
-  color: #fff;
+  color: var(--color-nav-text);
   display: block;
   font-size: 14px;
   padding: 14px 12px;
@@ -59,21 +111,21 @@ nav a {
 }
 
 nav a:link {
-  color: #fff;
+  color: var(--color-nav-text);
   text-decoration: none;
 }
 
 nav a:visited {
-  color: #fff;
+  color: var(--color-nav-text);
   text-decoration: none;
 }
 
 nav a:hover {
-  background: #333;
+  background: var(--color-nav-hover);
 }
 
 nav ul li ul li:hover {
-  background: #444 none repeat scroll 0 0;
+  background: var(--color-background-alt) none repeat scroll 0 0;
 }
 
 nav ul ul {
@@ -102,7 +154,6 @@ nav ul ul ul li {
 nav ul li>a::after {
   content: " ";
   display: inline;
-  font-family: fontawesome;
 }
 
 nav ul li>a:only-child::after {
@@ -120,7 +171,7 @@ nav ul li>a:only-child::after {
   }
 
   .toggle {
-    color: #ffffff;
+    color: var(--color-nav-text);
     display: block;
     font-size: 22px;
     padding: 10px 10px;
@@ -130,7 +181,7 @@ nav ul li>a:only-child::after {
   }
 
   .toggle:hover {
-    background-color: #333;
+    background-color: var(--color-nav-hover);
   }
 
   [id^="drop"]:checked+ul {
@@ -153,7 +204,7 @@ nav ul li>a:only-child::after {
 
   nav a,
   nav ul ul ul a {
-    background-color: #222;
+    background-color: var(--color-nav);
     text-decoration: none;
     width: 100%;
     text-align: left;
@@ -162,25 +213,25 @@ nav ul li>a:only-child::after {
 
   nav a:hover,
   nav ul ul ul a {
-    background-color: #111;
+    background-color: var(--color-nav-hover);
     text-decoration: none;
   }
 
   nav ul li ul li .toggle,
   nav ul ul a,
   nav ul ul ul a {
-    color: #ffffff;
+    color: var(--color-nav-text);
     font-size: 12px;
     padding: 10px 15px;
   }
 
   nav ul li ul li .toggle,
   nav ul ul a {
-    background-color: #555;
+    background-color: var(--color-background-alt);
   }
 
   nav ul ul {
-    color: #ffffff;
+    color: var(--color-nav-text);
     float: none;
     position: static;
   }
@@ -223,7 +274,7 @@ nav ul li>a:only-child::after {
 }
 
 .main {
-  background: #ffffff;
+  background: var(--color-background);
   margin-left: auto;
   margin-right: auto;
   margin-bottom: auto;
@@ -259,10 +310,10 @@ nav ul li>a:only-child::after {
 }
 
 .hero {
-  background: #222;
+  background: var(--color-hero-bg);
   background-size: 100%;
   background-repeat: no-repeat;
-  color: #eeeeee;
+  color: var(--color-hero-text);
   display: flex;
   justify-content: center;
   text-align: center;
@@ -287,23 +338,28 @@ nav ul li>a:only-child::after {
 }
 
 .language-html {
-  color: #444;
+  color: var(--color-text-light);
 }
 
-.svg-inline--fa {
+/* SVG icon styling */
+.icon {
+  display: inline-block;
+  vertical-align: middle;
   margin-right: 3px;
+  width: 16px;
+  height: 16px;
 }
 
 footer {
   text-align: center;
-  color: #ccc;
+  color: var(--color-border);
 }
 
 footer a {
-  color: #ccc;
+  color: var(--color-border);
   font-weight: 500;
 }
 
 footer a:hover {
-  color: #0FA0CE;
+  color: var(--color-primary);
 }

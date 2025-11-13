@@ -1,10 +1,9 @@
 <nav>
-    <label for="drop" class="toggle"><i class="fas fa-bars u-pull-right" aria-hidden="true"></i> <span><i
-                class="fas fa-fire" aria-hidden="true"></i>
-            Sugoi</span></label>
+    <label for="drop" class="toggle">{{ partial "svg-icons.html" (dict "icon" "bars" "class" "u-pull-right") }} <span>{{ partial "svg-icons.html" (dict "icon" "fire") }}
+            {{ .Site.Title }}</span></label>
     <input type="checkbox" id="drop" />
     <ul class="menu">
-        <li><a href="{{ .Site.Home.Permalink }}"><span><i class="fas fa-home" aria-hidden="true"></i>
+        <li><a href="{{ .Site.Home.Permalink }}"><span>{{ partial "svg-icons.html" (dict "icon" "home") }}
                     Home</span></a></li>
         {{ range .Site.Menus.nav }}
         <li class="u-pull-right">

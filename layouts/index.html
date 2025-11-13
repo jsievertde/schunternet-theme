@@ -7,7 +7,7 @@
     <article>
       {{ range first 6 (where .Site.RegularPages "Type" "post" )}}
       <h5>
-        <a href="{{.RelPermalink}}" class="category" alt="{{.Title}}" title="{{.Title}}">{{.Title}}</a>
+        <a href="{{.RelPermalink}}" class="category" title="{{.Title}}">{{.Title}}</a>
       </h5>
       <p class="card-text">{{ .Summary }}</p>
       <div class="row">

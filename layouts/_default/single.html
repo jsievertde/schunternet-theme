@@ -8,7 +8,7 @@
         {{ else }}
         {{ .Scratch.Set "readingTime" "minute" }}
         {{ end }}
-        </h6>
+        <p>{{ partial "svg-icons.html" (dict "icon" "clock") }} {{ .ReadingTime }} {{ .Scratch.Get "readingTime" }} read</p>
     </div>
 </div>
 

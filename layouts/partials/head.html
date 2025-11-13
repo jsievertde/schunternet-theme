@@ -6,15 +6,17 @@
 <meta name="author" content="{{ . }}">{{ end }}
 
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light dark">
 
-{{ $css := "css/normalize.css" | absURL }}
-<link rel="stylesheet" href="{{ $css }}">
-{{ $css := "css/skeleton.css" | absURL }}
-<link rel="stylesheet" href="{{ $css }}">
-{{ $css := "css/custom.css" | absURL }}
-<link rel="stylesheet" href="{{ $css }}">
-{{ $js := "js/ajax.min.js" | absURL }}
-<script src="{{ $js }}"></script>
+{{/* SEO Meta Tags */}}
+{{ partial "seo.html" . }}
+
+{{/* Structured Data */}}
+{{ partial "structured-data.html" . }}
+
+<link rel="stylesheet" href="{{ "css/normalize.css" | absURL }}">
+<link rel="stylesheet" href="{{ "css/skeleton.css" | absURL }}">
+<link rel="stylesheet" href="{{ "css/custom.css" | absURL }}">
 
 {{ if .Site.Params.favicon }}
 <link rel="shortcut icon" href="/{{ .Site.Params.favicon }}" type="image/png" />
